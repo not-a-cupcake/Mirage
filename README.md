@@ -1,114 +1,88 @@
-# kotlin-android-template 🤖
+# 📍 Mirage
 
-[![Use this template](https://img.shields.io/badge/from-kotlin--android--template-brightgreen?logo=dropbox)](https://github.com/cortinico/kotlin-android-template/generate) ![Pre Merge Checks](https://github.com/cortinico/kotlin-android-template/workflows/Pre%20Merge%20Checks/badge.svg)  ![License](https://img.shields.io/github/license/cortinico/kotlin-android-template.svg) ![Language](https://img.shields.io/github/languages/top/cortinico/kotlin-android-template?color=blue&logo=kotlin)
+[![Build](https://github.com/not-a-cupcake/Mirage/actions/workflows/build.yml/badge.svg)](https://github.com/not-a-cupcake/Mirage/actions/workflows/build.yml)
+[![Android 12+](https://img.shields.io/badge/Android-12%2B-3DDC84?logo=android&logoColor=white)](https://developer.android.com/about/versions/12)
+[![Kotlin](https://img.shields.io/badge/Kotlin-2.4-7F52FF?logo=kotlin&logoColor=white)](https://kotlinlang.org/)
+[![Material You](https://img.shields.io/badge/Material%20You-Dynamic%20Color-6750A4?logo=materialdesign&logoColor=white)](https://m3.material.io/)
+[![License: GPL-3.0](https://img.shields.io/badge/License-GPL--3.0-blue.svg)](LICENSE)
 
-A simple Github template that lets you create an **Android/Kotlin** project and be up and running in a **few seconds**. 
+**Mirage** is an open-source **Material You GPS & mock location spoofer for Android 12+**. Pick any point on the map and make your device believe that is where you are — no API keys, no accounts, no root.
 
-This template is focused on delivering a project with **static analysis** and **continuous integration** already in place.
+> [!WARNING]
+> Mirage is intended for development, testing and privacy experiments on devices you own. Using it to cheat or deceive third-party services may violate their terms and the law. Read the [Disclaimer](#-disclaimer) first.
 
-## How to use 👣
+## ✨ Features
 
-Just click on [![Use this template](https://img.shields.io/badge/-Use%20this%20template-brightgreen)](https://github.com/cortinico/kotlin-android-template/generate) button to create a new repo starting from this template.
+- 🗺️ **OpenStreetMap without API keys** — the map is built on free OpenStreetMap tiles. Nothing to sign up for, no tokens to configure, no bill at the end of the month.
+- 🎨 **Native Material You Dynamic Color** — written in Kotlin with Jetpack Compose, the whole interface is tinted from your wallpaper's palette and follows the system light/dark theme automatically.
+- 🔀 **Dual-channel spoofing** — the fake position is delivered through two channels at once: the device's GPS provider and Android's mock location service. Apps that rely on either channel see the same, consistent coordinates.
+- 🍦 **Modern Android only** — targets Android 12 (API 31) and newer, so the codebase stays lean with no legacy compatibility layers.
+- 🔓 **Truly open source** — GPLv3-licensed, with a debug APK built in the open on every push to `main`.
 
-Once created don't forget to update the:
-- [App ID](buildSrc/src/main/java/Coordinates.kt)
-- AndroidManifest ([here](app/src/main/AndroidManifest.xml) and [here](library-compose/src/main/AndroidManifest.xml))
-- Package of the source files
+## 📱 Requirements
 
-## Features 🎨
+- A device running **Android 12 (API 31) or newer**
 
-- **100% Kotlin-only template**.
-- 4 Sample modules (Android app, Android library, Kotlin library, Jetpack Compose Activity).
-- Jetpack Compose setup ready to use. 
-- Sample Espresso, Instrumentation & JUnit tests.
-- 100% Gradle Kotlin DSL setup.
-- CI Setup with GitHub Actions.
-- Publish to **Maven Central** with Github Actions.
-- Dependency versions managed via `buildSrc`.
-- Kotlin Static Analysis via `detekt` and `ktlint`.
-- Issues Template (bug report + feature request).
-- Pull Request Template.
+## 📥 Installation
 
-## Troubleshooting
+### Step 1 — Download the APK
 
-For help with issues which you might encounter when using this template, please refer to [TROUBLESHOOTING.md](TROUBLESHOOTING.md)
+1. Open the [**Releases**](https://github.com/not-a-cupcake/Mirage/releases/latest) page.
+2. Find the latest release and expand **Assets**.
+3. Download the APK file (for example `app-debug.apk`).
 
-## Gradle Setup 🐘
+> [!TIP]
+> Every push to `main` also produces a fresh debug APK. You can grab it from [Actions → Build → Artifacts](https://github.com/not-a-cupcake/Mirage/actions/workflows/build.yml) if you want the latest unreleased build (downloading artifacts requires a GitHub account).
 
-This template is using [**Gradle Kotlin DSL**](https://docs.gradle.org/current/userguide/kotlin_dsl.html) as well as the [Plugin DSL](https://docs.gradle.org/current/userguide/plugins.html#sec:plugins_block) to setup the build.
+### Step 2 — Install the APK
 
-Dependencies are centralized inside the Gradle Version Catalog in the [libs.versions.toml](gradle/libs.versions.toml) file in the `gradle` folder.
+1. Open the downloaded APK from your browser's download list or a file manager.
+2. If prompted, allow **Install unknown apps** for the app that opened the file.
+3. Tap **Install**, then open **Mirage**.
 
-## Static Analysis 🔍
+### Step 3 — Enable Developer options
 
-This template is using [**detekt**](https://github.com/detekt/detekt) to analyze the source code, with the configuration that is stored in the [detekt.yml](config/detekt/detekt.yml) file (the file has been generated with the `detektGenerateConfig` task). It also uses the **detekt-formatting** plugin which includes the ktlint rules (see https://detekt.dev/docs/rules/formatting/).
+Skip this step if **Developer options** is already visible in your settings.
 
-## CI ⚙️
+1. Open **Settings → About phone**.
+2. Find **Build number** and tap it **7 times** in a row.
+3. Enter your lock-screen PIN or pattern when asked. You will see the *"You are now a developer!"* message.
 
-This template is using [**GitHub Actions**](https://github.com/cortinico/kotlin-android-template/actions) as CI. You don't need to setup any external service and you should have a running CI once you start using this template, just make sure that you turn on the "Read and Write permissions" on the Action Settings of your repository.
+### Step 4 — Select Mirage as the mock location app
 
-There are currently the following workflows available:
-- [Validate Gradle Wrapper](.github/workflows/gradle-wrapper-validation.yml) - Will check that the gradle wrapper has a valid checksum
-- [Pre Merge Checks](.github/workflows/pre-merge.yaml) - Will run the `build`, `check` and `publishToMavenLocal` tasks.
-- [Publish Snapshot](.github/workflows/publish-snapshot.yaml) - Will publish a `-SNAPSHOT` of the libraries to Sonatype.
-- [Publish Release](.github/workflows/publish-release.yaml) - Will publish a new release version of the libraries to Maven Central on tag pushes.
+1. Open **Settings → System → Developer options**. On some devices it lives under **Settings → Additional settings** or directly under **Settings → Developer options** instead.
+2. Make sure Developer options are switched **on**.
+3. Scroll to the **Location** section and tap **Select mock location app**.
+4. Pick **Mirage** from the list.
 
-## Publishing 🚀
+That's it — Mirage is now allowed to feed mock locations to the system. Launch the app, drop a pin anywhere, and other apps will see that position.
 
-The template is setup to be **ready to publish** a library/artifact on a Maven Repository.
+## 🛠️ Building from source
 
-For every module you want to publish you simply have to add the `publish` plugin:
+You will need **JDK 17** and the **Android SDK** with **Platform 36** installed (Android Studio takes care of both).
 
+```bash
+git clone https://github.com/not-a-cupcake/Mirage.git
+cd Mirage
+./gradlew assembleDebug
 ```
-plugins {
-    publish
-}
-```
 
-### To Maven Central
+The APK will appear at `app/build/outputs/apk/debug/app-debug.apk`.
 
-In order to use this template to publish on Maven Central, you need to configure some secrets on your repository:
+The same build runs automatically on every push to `main` via [`.github/workflows/build.yml`](.github/workflows/build.yml): Java 17 (Temurin) is set up, `./gradlew assembleDebug` runs, and the resulting APK is uploaded as a workflow artifact.
 
-| Secret name | Value |
-| --- | --- | 
-| `ORG_GRADLE_PROJECT_NEXUS_USERNAME` | The username you use to access Sonatype's services (such as [Nexus](https://oss.sonatype.org/) and [Jira](https://issues.sonatype.org/)) |
-| `ORG_GRADLE_PROJECT_NEXUS_PASSWORD` | The password you use to access Sonatype's services (such as [Nexus](https://oss.sonatype.org/) and [Jira](https://issues.sonatype.org/)) |
-| `ORG_GRADLE_PROJECT_SIGNING_KEY` | The GPG Private key to sign your artifacts. You can obtain it with `gpg --armor --export-secret-keys <your@email.here>` or you can create one key online on [pgpkeygen.com](https://pgpkeygen.com). The key starts with a `-----BEGIN PGP PRIVATE KEY BLOCK-----`. |
-| `ORG_GRADLE_PROJECT_SIGNING_PWD` | The passphrase to unlock your private key (you picked it when creating the key). |
+## 🤝 Contributing
 
-The template already attaches `-sources.jar` to your publications via the new AGP publishing DSL.
+Bug reports, feature requests and pull requests are welcome. Please open an [issue](https://github.com/not-a-cupcake/Mirage/issues) first for larger changes so the approach can be discussed.
 
-Once set up, the following workflows will take care of publishing:
+## ⚠️ Disclaimer
 
-- [Publish Snapshot](.github/workflows/publish-snapshot.yaml) - To publish `-SNAPSHOT` versions to Sonatype. The workflow is setup to run either manually (with `workflow_dispatch`) or on every merge.
-- [Publish Release](.github/workflows/publish-release.yaml) - Will publish a new release version of the libraries to Maven Central on tag pushes. You can trigger the workflow also manually if needed.
+- Mirage is provided for **educational and testing purposes only** — for example, to test location-aware apps during development or to protect your real location on a device you own.
+- **Do not use Mirage to cheat** in games (such as Pokémon GO), to falsify attendance, delivery or fitness data, to bypass regional restrictions, or for any other fraudulent or illegal activity. Doing so may violate the terms of service of third-party apps and can lead to account bans.
+- Many applications can detect mock locations. Mirage makes no promise that spoofed positions will go unnoticed.
+- You are solely responsible for how you use this app. The authors and contributors assume **no liability** for any damage, loss, ban or legal consequence arising from the use or misuse of Mirage.
+- By using Mirage you agree to comply with all applicable laws and with the terms of service of any third-party application.
 
-### To Jitpack
+## 📄 License
 
-If you're using [JitPack](https://jitpack.io/), you don't need any further configuration and you can just configure the repo on JitPack.
-
-You probably want to disable the [Publish Snapshot] and [Publish Release](.github/workflows/publish-release.yaml) workflows (delete the files), as Jitpack will take care of that for you.
-
-## Project Structure
-
-The project includes three sub-projects, each in their own subdirectories:
-
-- **`app`:** The source for the final Android application.
-- **`library-android`:** The source for an Android library including UI.
-- **`library-kotlin`:** The source for a UI-less Kotlin library.
-- **`library-compose`:** The source for a UI library with Jetpack Compose library.
-
-The following additional top-level directories configure & support building the app & projects:
-
-- **`buildSrc`:** Contains shared Gradle logic as [precompiled script plugins](https://docs.gradle.org/current/userguide/custom_plugins.html#sec:precompiled_plugins)
-- **`config`:** Contains the [Detekt configuration file](https://detekt.dev/docs/introduction/configurations/).
-- **`gradle`:** Contains Gradle Configuration files such as the Gradle Version Catalog and the [Gradle Wrapper](https://docs.gradle.org/current/userguide/gradle_wrapper.html).
-
-Finally, the following hidden top-level directories provide functionality for specific development systems:
-
-- **`.github`:** Defines the [Github Actions](https://github.com/features/actions) CI tasks and templates for new pull requests, issues, etc.
-- **`.idea`:** Sets common initial project settings when the project is opened in [Android Studio](https://developer.android.com/studio) or [IntelliJ IDEA](https://www.jetbrains.com/idea/).
-
-## Contributing 🤝
-
-Feel free to open a issue or submit a pull request for any bugs/improvements.
+Mirage is free software released under the **[GNU General Public License v3.0](LICENSE)**. You are free to use, study, share and modify it under the terms of that license.

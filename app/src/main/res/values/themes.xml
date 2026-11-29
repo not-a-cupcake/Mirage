@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <!-- Base application theme. Compose draws the actual Material 3 UI on top of it. -->
+    <style name="Theme.Mirage" parent="android:Theme.Material.Light.NoActionBar" />
+
+</resources>
