@@ -69,6 +69,7 @@ dependencies {
     implementation(libs.datastore.preferences)
     implementation(libs.osmdroid)
     implementation(libs.play.services.location)
+    implementation(libs.play.services.tasks)
 
     debugImplementation(libs.compose.ui.tooling)
     debugImplementation(libs.compose.ui.test.manifest)
