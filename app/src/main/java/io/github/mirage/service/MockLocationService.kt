@@ -18,7 +18,6 @@ import android.os.IBinder
 import android.os.SystemClock
 import androidx.core.app.NotificationCompat
 import androidx.core.content.ContextCompat
-import androidx.core.content.ServiceCompat
 import com.google.android.gms.location.FusedLocationProviderClient
 import com.google.android.gms.location.LocationServices
 import com.google.android.gms.tasks.Tasks
@@ -29,7 +28,6 @@ import io.github.mirage.data.MockSettingsRepository
 import java.util.concurrent.TimeUnit
 import kotlin.math.cos
 import kotlin.math.sin
-import kotlin.math.toRadians
 import kotlin.random.Random
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
@@ -286,16 +284,16 @@ class MockLocationService : Service() {
             .setHasSpeedSupport(true)
             .setHasBearingSupport(true)
             .setAccuracy(ProviderProperties.ACCURACY_FINE)
-            .setPowerUsage(ProviderProperties.POWER_LOW)
+            .setPowerUsage(ProviderProperties.POWER_USAGE_LOW)
             .build()
 
     private fun applyJitter(latitude: Double, longitude: Double, jitterEnabled: Boolean): Pair<Double, Double> {
         if (!jitterEnabled) return latitude to longitude
         val distanceMeters = Random.nextDouble(MIN_JITTER_METERS, MAX_JITTER_METERS)
-        val bearingRadians = toRadians(Random.nextDouble(0.0, 360.0))
+        val bearingRadians = Math.toRadians(Random.nextDouble(0.0, 360.0))
         val latitudeOffset = distanceMeters * cos(bearingRadians) / METERS_PER_DEGREE
         val longitudeOffset = distanceMeters * sin(bearingRadians) /
-            (METERS_PER_DEGREE * cos(toRadians(latitude)))
+            (METERS_PER_DEGREE * cos(Math.toRadians(latitude)))
         return (latitude + latitudeOffset) to (longitude + longitudeOffset)
     }
 
@@ -319,8 +317,8 @@ class MockLocationService : Service() {
 
     private fun startAsForeground(): Boolean = runCatching {
         ensureNotificationChannel()
-        ServiceCompat.startForeground(
-            this,
+        // minSdk 31: the three-arg startForeground overload is available without ServiceCompat.
+        startForeground(
             NOTIFICATION_ID,
             buildNotification(),
             ServiceInfo.FOREGROUND_SERVICE_TYPE_LOCATION,
